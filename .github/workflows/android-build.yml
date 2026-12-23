@@ -96,15 +96,24 @@ jobs:
           mkdir -p "$JNILIBS/arm64-v8a" "$JNILIBS/armeabi-v7a" "$GEODIR" /tmp/dl
 
           # 1. Xray-core (arm64-v8a & armeabi-v7a)
-          curl -fsSL "https://github.com/XTLS/Xray-core/releases/latest/download/Xray-android-arm64-v8a.zip" -o /tmp/dl/xray-arm64.zip
+          XRAY_JSON=$(curl -fsSL -H "Authorization: Bearer ${GH_TOKEN}" "https://api.github.com/repos/XTLS/Xray-core/releases/latest")
+          XRAY_ARM64_URL=$(echo "$XRAY_JSON" | jq -r '.assets[] | select(.name == "Xray-android-arm64-v8a.zip") | .browser_download_url' | head -n1)
+          XRAY_ARM32_URL=$(echo "$XRAY_JSON" | jq -r '.assets[] | select(.name == "Xray-android-arm32-v7a.zip") | .browser_download_url' | head -n1)
+          if [ -z "$XRAY_ARM32_URL" ] || [ "$XRAY_ARM32_URL" = "null" ]; then
+            XRAY_ARM32_URL=$(echo "$XRAY_JSON" | jq -r '.assets[] | select(.name == "Xray-linux-arm32-v7a.zip") | .browser_download_url' | head -n1)
+          fi
+
+          curl -fsSL "$XRAY_ARM64_URL" -o /tmp/dl/xray-arm64.zip
           unzip -o -j /tmp/dl/xray-arm64.zip xray -d /tmp/dl/xray64
           mv /tmp/dl/xray64/xray "$JNILIBS/arm64-v8a/libxray.so"
           chmod +x "$JNILIBS/arm64-v8a/libxray.so"
 
-          curl -fsSL "https://github.com/XTLS/Xray-core/releases/latest/download/Xray-android-arm32-v7a.zip" -o /tmp/dl/xray-arm32.zip
-          unzip -o -j /tmp/dl/xray-arm32.zip xray -d /tmp/dl/xray32
-          mv /tmp/dl/xray32/xray "$JNILIBS/armeabi-v7a/libxray.so"
-          chmod +x "$JNILIBS/armeabi-v7a/libxray.so"
+          if [ -n "$XRAY_ARM32_URL" ] && [ "$XRAY_ARM32_URL" != "null" ]; then
+            curl -fsSL "$XRAY_ARM32_URL" -o /tmp/dl/xray-arm32.zip
+            unzip -o -j /tmp/dl/xray-arm32.zip xray -d /tmp/dl/xray32
+            mv /tmp/dl/xray32/xray "$JNILIBS/armeabi-v7a/libxray.so"
+            chmod +x "$JNILIBS/armeabi-v7a/libxray.so"
+          fi
 
           # 2. sing-box (android-arm64 & android-armv7)
           SB_JSON=$(curl -fsSL -H "Authorization: Bearer ${GH_TOKEN}" "https://api.github.com/repos/SagerNet/sing-box/releases/latest")
