@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="light">
+<html lang="fa" dir="rtl" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
@@ -7,562 +7,130 @@
   <style>/*__STYLES__*/</style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Top Navigation Bar -->
+  <div class="app">
+    <!-- Minimal Header -->
     <header class="topbar">
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
             <path d="M9 12l2 2 4-4"/>
           </svg>
         </div>
-        <div class="brand-text">
-          <span class="brand-name">SHINDESK</span>
-          <span class="brand-tag">VPN</span>
-        </div>
+        <span class="brand-title">SHINDESK VPN</span>
       </div>
-
-      <nav class="nav-tabs" role="tablist">
-        <button class="nav-tab active" data-view="home" role="tab">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-          Servers
+      <div class="top-actions">
+        <button class="icon-btn" id="btnTheme" aria-label="تم">
+          <svg id="iconSun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg id="iconMoon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
-        <button class="nav-tab" data-view="stats" role="tab">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-          Stats
-        </button>
-        <button class="nav-tab" data-view="settings" role="tab">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          Settings
-        </button>
-      </nav>
-
-      <div class="topbar-actions">
-        <div class="mode-switcher" id="modeSwitcher" title="Connection Mode">
-          <button class="mode-btn" data-mode="vpn_tun">VPN (TUN)</button>
-          <button class="mode-btn" data-mode="local_proxy">Proxy</button>
-        </div>
-        <button class="icon-btn" id="btnTheme" title="Toggle Theme" aria-label="Toggle Theme">
-          <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <button class="icon-btn" id="btnSettings" aria-label="تنظیمات">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
       </div>
     </header>
 
-    <!-- Admin Banner -->
-    <div class="admin-banner" id="adminBanner" style="display:none">
-      <span>sing-box TUN requires Administrator privileges.</span>
-      <button class="btn-xs btn-primary" id="btnElevate">Restart as Admin</button>
-    </div>
+    <!-- Big Simple Connect Section -->
+    <section class="hero">
+      <button class="power-btn" id="btnPower" aria-label="اتصال یا قطع">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/>
+          <line x1="12" y1="2" x2="12" y2="12"/>
+        </svg>
+      </button>
+      <div class="status-text" id="statusText">قطع</div>
+      <div class="server-subtitle" id="activeServerName">یک سرور انتخاب کنید</div>
+      <div class="speed-pill" id="speedPill" style="display:none">
+        <span class="down">↓ <b id="valDown">0 B/s</b></span>
+        <span class="sep">•</span>
+        <span class="up">↑ <b id="valUp">0 B/s</b></span>
+        <span class="sep" id="pingSep" style="display:none">•</span>
+        <span class="ping" id="livePing" style="display:none">—</span>
+      </div>
+    </section>
 
-    <!-- Kill Switch Alert Banner -->
-    <div class="ks-banner" id="ksBanner" style="display:none">
-      <span>Kill Switch active: TUN connection dropped unexpectedly.</span>
-      <button class="btn-xs btn-primary" id="btnKsReconnect">Reconnect Now</button>
-    </div>
+    <!-- 3 Big Clean Action Buttons -->
+    <section class="actions-bar">
+      <button class="action-btn primary" id="btnPaste">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+        پیست لینک
+      </button>
+      <button class="action-btn" id="btnTestAll">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span id="btnTestLabel">تست پینگ</span>
+      </button>
+      <button class="action-btn" id="btnAdd">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        افزودن
+      </button>
+    </section>
 
-    <!-- Main Viewport -->
-    <main class="main-content">
-      <!-- HOME VIEW -->
-      <section class="view active" id="view-home">
-        <!-- Hero Connection Card -->
-        <div class="hero-card" id="heroCard">
-          <div class="hero-left">
-            <button class="power-btn" id="btnPower" title="Connect / Disconnect" aria-label="Connect or Disconnect">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-                <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/>
-                <line x1="12" y1="2" x2="12" y2="12"/>
-              </svg>
-            </button>
-            <div class="hero-info">
-              <div class="hero-status-row">
-                <span class="status-dot" id="statusDot"></span>
-                <span class="status-label" id="statusLabel">Disconnected</span>
-                <span class="engine-pill" id="enginePill">System Proxy</span>
-                <span class="uptime-label" id="uptimeLabel"></span>
-              </div>
-              <div class="hero-server-row">
-                <span class="hero-server-name" id="heroServerName">Select a server or click Connect</span>
-                <button class="live-ping-pill" id="livePingBtn" style="display:none" title="Click to measure live ping">
-                  <span id="livePingText">Ping</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="hero-right">
-            <div class="speed-stack">
-              <div class="speed-item">
-                <span class="speed-arrow down">↓</span>
-                <span class="speed-val" id="heroDown">0 B/s</span>
-              </div>
-              <div class="speed-item">
-                <span class="speed-arrow up">↑</span>
-                <span class="speed-val" id="heroUp">0 B/s</span>
-              </div>
-            </div>
-            <button class="btn btn-soft" id="btnBest" title="Connect to fastest server">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-              Best
-            </button>
-          </div>
-        </div>
-
-        <!-- Action Toolbar -->
-        <div class="toolbar">
-          <div class="search-box">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="text" id="searchInput" placeholder="Search servers..." autocomplete="off" />
-          </div>
-
-          <div class="filter-pills" id="filterPills">
-            <button class="pill active" data-filter="all">All</button>
-            <button class="pill" data-filter="gemini">Gemini</button>
-            <button class="pill" data-filter="favorites">Starred</button>
-          </div>
-
-          <div class="toolbar-actions">
-            <button class="btn btn-primary" id="btnTestAll" title="Test Ping & Gemini for all servers">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-              <span id="btnTestAllLabel">Test</span>
-            </button>
-            <button class="btn btn-ghost" id="btnSortPing" title="Sort by lowest ping">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5h10M11 9h7M11 13h4M3 17l3 3 3-3M6 18V4"/></svg>
-              Sort
-            </button>
-            <button class="btn btn-ghost" id="btnCleanServers" title="Remove dead & duplicate servers">Clean</button>
-            <button class="btn btn-ghost" id="btnPaste" title="Import link from clipboard">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
-              Paste
-            </button>
-            <button class="btn btn-ghost" id="btnAddManual" title="Add manual server">+ Server</button>
-            <button class="btn btn-ghost" id="btnAddSub" title="Add subscription">+ Sub</button>
-            <button class="icon-btn" id="btnUpdateAllSubs" title="Update all subscriptions">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-            </button>
-          </div>
-        </div>
-
-        <!-- Test Progress Strip -->
-        <div class="progress-strip" id="testProgressStrip" style="display:none">
-          <div class="progress-track"><div class="progress-fill" id="testProgressFill"></div></div>
-          <span class="progress-text" id="testProgressText">Testing 0 / 0</span>
-        </div>
-
-        <!-- Server Groups -->
-        <div class="groups-container" id="groupsContainer"></div>
-      </section>
-
-      <!-- STATS VIEW -->
-      <section class="view" id="view-stats">
-        <div class="stats-grid">
-          <div class="stat-card">
-            <span class="stat-label">Download Speed</span>
-            <span class="stat-value accent-down" id="statDownSpeed">0 B/s</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label">Upload Speed</span>
-            <span class="stat-value accent-up" id="statUpSpeed">0 B/s</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label">Session Download</span>
-            <span class="stat-value" id="statDownTotal">0 B</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label">Session Upload</span>
-            <span class="stat-value" id="statUpTotal">0 B</span>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-head">
-            <h3>Live Throughput</h3>
-            <span class="muted" id="statsEngineSummary">Disconnected</span>
-          </div>
-          <canvas id="trafficChart" height="160"></canvas>
-        </div>
-
-        <div class="panel">
-          <div class="panel-head">
-            <h3>Exit IP, Unlock Checker & Speedtest</h3>
-            <div class="inline-pair">
-              <button class="btn btn-soft btn-sm" id="btnCheckServices">Check IP & Services</button>
-              <button class="btn btn-primary btn-sm" id="btnRunSpeedtest">Run Speedtest</button>
-            </div>
-          </div>
-          <div class="kv-grid" id="toolsResultGrid">
-            <div class="kv-item"><span class="kv-k">Exit IP / ISP</span><span class="kv-v" id="toolExitIp">—</span></div>
-            <div class="kv-item"><span class="kv-k">Download Speedtest</span><span class="kv-v" id="toolSpeedtest">—</span></div>
-          </div>
-          <div class="service-pills" id="servicePills"></div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-head">
-            <h3>Session Details</h3>
-          </div>
-          <div class="kv-grid" id="statsKvGrid"></div>
-        </div>
-      </section>
-
-      <!-- SETTINGS VIEW -->
-      <section class="view" id="view-settings">
-        <div class="settings-tabs">
-          <button class="stab active" data-stab="general">General</button>
-          <button class="stab" data-stab="routing">Routing & Split</button>
-          <button class="stab" data-stab="network">Network & DNS</button>
-          <button class="stab" data-stab="core">Core, Logs & Backup</button>
-        </div>
-
-        <!-- General Settings -->
-        <div class="stab-panel active" id="stab-general">
-          <div class="panel">
-            <div class="setting-row">
-              <div>
-                <div class="setting-title">Connection Mode</div>
-                <div class="setting-desc">Full-device Android VPN (TUN) or local SOCKS5/HTTP proxy only</div>
-              </div>
-              <select class="input-select" id="setMode">
-                <option value="vpn_tun">VPN (TUN)</option>
-                <option value="local_proxy">Local Proxy</option>
-              </select>
-            </div>
-
-            <div class="setting-row">
-              <div>
-                <div class="setting-title">Routing Mode</div>
-                <div class="setting-desc">Choose which traffic bypasses the VPN</div>
-              </div>
-              <select class="input-select" id="setRouting">
-                <option value="bypass_iran">Bypass Iran & LAN</option>
-                <option value="bypass_lan">Bypass LAN Only</option>
-                <option value="global">Global (All Traffic)</option>
-              </select>
-            </div>
-
-            <div class="setting-row">
-              <div>
-                <div class="setting-title">Block QUIC (Faster YouTube)</div>
-                <div class="setting-desc">Blocks UDP 443 so browsers load YouTube immediately over TCP HTTP/2</div>
-              </div>
-              <label class="switch"><input type="checkbox" id="setBlockQuic" /><span></span></label>
-            </div>
-
-            <div class="setting-row">
-              <div>
-                <div class="setting-title">Block Ads</div>
-                <div class="setting-desc">Block ad domains using geosite rules</div>
-              </div>
-              <label class="switch"><input type="checkbox" id="setBlockAds" /><span></span></label>
-            </div>
-
-            <div class="setting-row">
-              <div>
-                <div class="setting-title">Allow LAN Connections</div>
-                <div class="setting-desc">Share local proxy ports on your local network</div>
-              </div>
-              <label class="switch"><input type="checkbox" id="setAllowLan" /><span></span></label>
-            </div>
-
-            <div class="setting-row">
-              <div>
-                <div class="setting-title">Enable IPv6</div>
-                <div class="setting-desc">Keep OFF on IPv4-only ISPs to avoid slow page loads</div>
-              </div>
-              <label class="switch"><input type="checkbox" id="setIpv6" /><span></span></label>
-            </div>
-
-            <div class="setting-row" style="display:none">
-              <div>
-                <div class="setting-title">Launch at Windows Startup</div>
-                <div class="setting-desc">Start SHINDESK VPN automatically when you sign in</div>
-              </div>
-              <label class="switch"><input type="checkbox" id="setAutoStart" /><span></span></label>
-            </div>
-
-            <div class="setting-row">
-              <div>
-                <div class="setting-title">Kill Switch Alert</div>
-                <div class="setting-desc">Alert and flag session if the VPN core drops unexpectedly</div>
-              </div>
-              <label class="switch"><input type="checkbox" id="setKillSwitch" /><span></span></label>
-            </div>
-
-            <div class="setting-row" style="display:none">
-              <div>
-                <div class="setting-title">Global Hotkey (Ctrl + Alt + V)</div>
-                <div class="setting-desc">Toggle VPN Connect / Disconnect from anywhere in Windows</div>
-              </div>
-              <label class="switch"><input type="checkbox" id="setHotkey" /><span></span></label>
-            </div>
-
-            <div class="setting-row">
-              <div>
-                <div class="setting-title">Auto-Update Subscriptions</div>
-                <div class="setting-desc">Automatically refresh subscriptions in the background</div>
-              </div>
-              <select class="input-select" id="setSubAutoUpdate">
-                <option value="0">Off</option>
-                <option value="6">Every 6 hours</option>
-                <option value="12">Every 12 hours</option>
-                <option value="24">Every 24 hours</option>
-              </select>
-            </div>
-
-            <div class="setting-row">
-              <div>
-                <div class="setting-title">Auto-Connect on Launch</div>
-                <div class="setting-desc">Reconnect to your last used server automatically</div>
-              </div>
-              <label class="switch"><input type="checkbox" id="setAutoConnect" /><span></span></label>
-            </div>
-          </div>
-        </div>
-
-        <!-- Routing & Split Tunneling -->
-        <div class="stab-panel" id="stab-routing">
-          <div class="panel">
-            <div class="setting-row">
-              <div>
-                <div class="setting-title">Per-App Split Tunneling (Android VPN)</div>
-                <div class="setting-desc">Bypass specific Android apps or route only selected apps through VPN</div>
-              </div>
-              <select class="input-select" id="setSplitMode">
-                <option value="off">Off (All Apps)</option>
-                <option value="bypass">Bypass Listed Apps</option>
-                <option value="only">Only Listed Apps via VPN</option>
-              </select>
-            </div>
-            <div class="setting-col">
-              <label class="field-label">Android Package Names (one per line, e.g. ir.mci.ecareapp, com.whatsapp)</label>
-              <textarea class="input-textarea" id="setSplitApps" rows="3" placeholder="ir.mci.ecareapp&#10;com.whatsapp"></textarea>
-            </div>
-            <div class="setting-col">
-              <label class="field-label">Custom Direct Domains (always bypass VPN, one per line)</label>
-              <textarea class="input-textarea" id="setCustomDirect" rows="3" placeholder="example.ir&#10;mybank.com"></textarea>
-            </div>
-            <div class="setting-col">
-              <label class="field-label">Custom Proxy Domains (always use VPN, one per line)</label>
-              <textarea class="input-textarea" id="setCustomProxy" rows="3" placeholder="chatgpt.com&#10;claude.ai"></textarea>
-            </div>
-          </div>
-        </div>
-
-        <!-- Network & DNS Settings -->
-        <div class="stab-panel" id="stab-network">
-          <div class="panel">
-            <div class="setting-row">
-              <div>
-                <div class="setting-title">Remote DNS</div>
-                <div class="setting-desc">Used over VPN for foreign domains (e.g. 1.1.1.1, 8.8.8.8, https://...)</div>
-              </div>
-              <input class="input-field sm" id="setRemoteDns" type="text" placeholder="1.1.1.1" />
-            </div>
-
-            <div class="setting-row">
-              <div>
-                <div class="setting-title">Direct DNS</div>
-                <div class="setting-desc">Used only for local/Iranian domains ("auto" or IP)</div>
-              </div>
-              <input class="input-field sm" id="setDirectDns" type="text" placeholder="auto" />
-            </div>
-
-            <div class="setting-row">
-              <div>
-                <div class="setting-title">Domain Strategy</div>
-                <div class="setting-desc">AsIs is fastest; IPIfNonMatch resolves IPs for geoip rules</div>
-              </div>
-              <select class="input-select" id="setDomainStrategy">
-                <option value="AsIs">AsIs (Fastest)</option>
-                <option value="IPIfNonMatch">IPIfNonMatch</option>
-                <option value="IPOnDemand">IPOnDemand</option>
-              </select>
-            </div>
-
-            <div class="setting-row">
-              <div>
-                <div class="setting-title">Traffic Sniffing</div>
-                <div class="setting-desc">Detect HTTP/TLS/QUIC hostnames for accurate routing</div>
-              </div>
-              <label class="switch"><input type="checkbox" id="setSniffing" /><span></span></label>
-            </div>
-
-            <div class="setting-row">
-              <div>
-                <div class="setting-title">Mux Multiplexing</div>
-                <div class="setting-desc">Multiplex TCP streams (auto-skipped for XTLS Vision)</div>
-              </div>
-              <div class="inline-pair">
-                <label class="switch"><input type="checkbox" id="setMux" /><span></span></label>
-                <input class="input-field xs" id="setMuxConc" type="number" min="1" max="64" />
-              </div>
-            </div>
-
-            <div class="setting-row">
-              <div>
-                <div class="setting-title">TLS Fragment</div>
-                <div class="setting-desc">Split TLS ClientHello packets (Length / Interval)</div>
-              </div>
-              <div class="inline-pair">
-                <label class="switch"><input type="checkbox" id="setFragment" /><span></span></label>
-                <input class="input-field xs" id="setFragLen" type="text" placeholder="10-20" />
-                <input class="input-field xs" id="setFragInt" type="text" placeholder="10-20" />
-              </div>
-            </div>
-
-            <div class="setting-row">
-              <div>
-                <div class="setting-title">TUN MTU / Local Ports</div>
-                <div class="setting-desc">MTU (1280–9000), SOCKS5 port, HTTP port</div>
-              </div>
-              <div class="inline-pair">
-                <input class="input-field xs" id="setMtu" type="number" min="1280" max="9000" title="TUN MTU" />
-                <input class="input-field xs" id="setSocksPort" type="number" min="1024" max="65535" title="SOCKS5 Port" />
-                <input class="input-field xs" id="setHttpPort" type="number" min="1024" max="65535" title="HTTP Port" />
-              </div>
-            </div>
-
-            <div class="setting-row">
-              <div>
-                <div class="setting-title">Ping Test URL & Concurrency</div>
-                <div class="setting-desc">Endpoint used for server latency checks</div>
-              </div>
-              <div class="inline-pair">
-                <input class="input-field md" id="setTestUrl" type="text" />
-                <input class="input-field xs" id="setTestConc" type="number" min="1" max="25" />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Core & Geo Settings -->
-        <div class="stab-panel" id="stab-core">
-          <div class="panel">
-            <div class="panel-head">
-              <h3>Installed Engines & Geo Files</h3>
-              <button class="btn btn-ghost btn-sm" id="btnRefreshCore">Refresh</button>
-            </div>
-            <div class="kv-grid" id="coreInfoGrid">
-              <div class="kv-item"><span class="kv-k">Xray Core</span><span class="kv-v" id="infoXray">Loading...</span></div>
-              <div class="kv-item"><span class="kv-k">sing-box TUN</span><span class="kv-v" id="infoSingbox">Loading...</span></div>
-              <div class="kv-item"><span class="kv-k">GeoIP / GeoSite</span><span class="kv-v" id="infoGeo">Loading...</span></div>
-            </div>
-
-            <div class="setting-row" style="margin-top:12px">
-              <div>
-                <div class="setting-title">Geo Rules Source</div>
-                <div class="setting-desc">Choose geoip.dat & geosite.dat upstream</div>
-              </div>
-              <select class="input-select" id="setGeoSource">
-                <option value="iran">Chocolate4U (Iran Optimized)</option>
-                <option value="loyalsoldier">Loyalsoldier (Standard)</option>
-              </select>
-            </div>
-
-            <div class="core-actions">
-              <button class="btn btn-primary" id="btnUpdateCore" style="display:none">Update Xray Core</button>
-              <button class="btn btn-primary" id="btnUpdateSingbox" style="display:none">Update sing-box</button>
-              <button class="btn btn-primary" id="btnUpdateGeo">Update GeoIP & GeoSite</button>
-            </div>
-          </div>
-
-          <div class="panel">
-            <div class="panel-head">
-              <h3>Backup & Restore</h3>
-              <div class="inline-pair">
-                <button class="btn btn-soft btn-sm" id="btnExportBackup">Export Backup</button>
-                <button class="btn btn-ghost btn-sm" id="btnImportBackup">Import Backup</button>
-                <input type="file" id="backupFileInput" accept=".json" style="display:none" />
-              </div>
-            </div>
-            <p class="muted">Save or restore all your servers, subscriptions, notes, and settings as a single JSON file.</p>
-          </div>
-
-          <div class="panel">
-            <div class="panel-head">
-              <h3>Live Logs</h3>
-              <div class="inline-pair">
-                <input class="input-field sm" id="logSearchInput" type="text" placeholder="Filter logs..." />
-                <button class="btn btn-ghost btn-sm" id="btnRefreshLogs">Refresh</button>
-                <button class="btn btn-ghost btn-sm" id="btnClearLogs">Clear</button>
-              </div>
-            </div>
-            <pre class="log-box" id="logBox">No logs yet.</pre>
-          </div>
-        </div>
-
-        <div class="settings-footer">
-          <button class="btn btn-primary" id="btnSaveSettings">Save Changes</button>
-        </div>
-      </section>
+    <!-- Server List -->
+    <main class="list-wrap">
+      <div class="list-head">
+        <span>سرورها (<b id="serverCount">0</b>)</span>
+        <button class="text-btn" id="btnClearDead" style="display:none">حذف خراب‌ها</button>
+      </div>
+      <div class="server-list" id="serverList"></div>
     </main>
   </div>
 
-  <!-- Manual Server Modal -->
-  <div class="modal-backdrop" id="modalManual" style="display:none">
-    <div class="modal">
-      <div class="modal-head">
-        <h3>Add Manual Servers</h3>
-        <button class="icon-btn modal-close" data-close="modalManual">✕</button>
+  <!-- Add Modal (Manual Link or Subscription URL) -->
+  <div class="sheet-backdrop" id="modalAdd" style="display:none">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3>افزودن سرور یا سابسکریپشن</h3>
+        <button class="icon-btn" data-close="modalAdd">✕</button>
       </div>
-      <div class="modal-body">
-        <p class="muted">Paste VLESS, VMess, Trojan, Shadowsocks, Hysteria2, TUIC, or WireGuard links (or base64).</p>
-        <textarea class="input-textarea" id="manualInput" rows="6" placeholder="vless://...&#10;hysteria2://...&#10;tuic://...&#10;wireguard://..."></textarea>
+      <div class="sheet-tabs">
+        <button class="stab active" data-tab="link">لینک سرور</button>
+        <button class="stab" data-tab="sub">لینک سابسکریپشن</button>
       </div>
-      <div class="modal-foot">
-        <button class="btn btn-ghost" data-close="modalManual">Cancel</button>
-        <button class="btn btn-primary" id="btnSubmitManual">Add Servers</button>
+      <div class="sheet-body" id="tab-link">
+        <textarea class="input-area" id="inputManual" rows="5" dir="ltr" placeholder="vless://...&#10;vmess://...&#10;trojan://...&#10;hysteria2://..."></textarea>
+        <button class="big-btn" id="btnSubmitManual">افزودن سرورها</button>
       </div>
-    </div>
-  </div>
-
-  <!-- Subscription Modal -->
-  <div class="modal-backdrop" id="modalSub" style="display:none">
-    <div class="modal">
-      <div class="modal-head">
-        <h3 id="modalSubTitle">Add Subscription</h3>
-        <button class="icon-btn modal-close" data-close="modalSub">✕</button>
-      </div>
-      <div class="modal-body">
-        <label class="field-label">Name (optional)</label>
-        <input class="input-field" id="subNameInput" type="text" placeholder="My Subscription" />
-        <label class="field-label" style="margin-top:10px">Subscription URL</label>
-        <input class="input-field" id="subUrlInput" type="text" placeholder="https://..." />
-      </div>
-      <div class="modal-foot">
-        <button class="btn btn-ghost" data-close="modalSub">Cancel</button>
-        <button class="btn btn-primary" id="btnSubmitSub">Save</button>
+      <div class="sheet-body" id="tab-sub" style="display:none">
+        <input class="input-line" id="inputSubName" type="text" placeholder="نام ساب (اختیاری)" />
+        <input class="input-line" id="inputSubUrl" type="url" dir="ltr" placeholder="https://..." />
+        <button class="big-btn" id="btnSubmitSub">دریافت و افزودن ساب</button>
       </div>
     </div>
   </div>
 
-  <!-- QR Code & Note Modal -->
-  <div class="modal-backdrop" id="modalQr" style="display:none">
-    <div class="modal">
-      <div class="modal-head">
-        <h3 id="modalQrTitle">Server QR & Note</h3>
-        <button class="icon-btn modal-close" data-close="modalQr">✕</button>
+  <!-- Simple Settings Sheet -->
+  <div class="sheet-backdrop" id="modalSettings" style="display:none">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3>تنظیمات</h3>
+        <button class="icon-btn" data-close="modalSettings">✕</button>
       </div>
-      <div class="modal-body" style="text-align:center">
-        <div class="qr-box" id="qrSvgHost"></div>
-        <div style="text-align:left; margin-top:12px">
-          <label class="field-label">Personal Note / Tag</label>
-          <div class="inline-pair">
-            <input class="input-field" id="qrNoteInput" type="text" placeholder="e.g. Fast for YouTube / Gaming" />
-            <button class="btn btn-primary btn-sm" id="btnSaveNote">Save</button>
+      <div class="sheet-body">
+        <div class="set-row">
+          <div>
+            <div class="set-title">عبور مستقیم سایت‌های ایرانی</div>
+            <div class="set-sub">سایت‌ها و اپ‌های ایرانی بدون VPN باز شوند</div>
           </div>
+          <label class="switch"><input type="checkbox" id="chkBypassIran" /><span></span></label>
         </div>
-      </div>
-      <div class="modal-foot">
-        <button class="btn btn-soft" id="btnCopyQrUri">Copy URI</button>
-        <button class="btn btn-ghost" data-close="modalQr">Close</button>
+        <div class="set-row">
+          <div>
+            <div class="set-title">مسدود کردن QUIC (یوتیوب سریع‌تر)</div>
+            <div class="set-sub">باز شدن سریع‌تر ویدیوها روی TCP</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="chkBlockQuic" /><span></span></label>
+        </div>
+        <div class="set-divider"></div>
+        <div class="subs-head">
+          <span>سابسکریپشن‌ها</span>
+          <button class="text-btn" id="btnUpdateSubs">بروزرسانی همه</button>
+        </div>
+        <div class="subs-list" id="subsList"></div>
       </div>
     </div>
   </div>
 
   <div class="toast-host" id="toastHost"></div>
-
   <script>/*__APP_JS__*/</script>
 </body>
 </html>

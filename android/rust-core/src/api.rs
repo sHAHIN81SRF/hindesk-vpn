@@ -831,7 +831,13 @@ async fn api_vpn_connect(
                 data.settings.last_server_id = Some(target.id.clone());
                 save_data(&state.app.data_path, &data).await;
             }
-            Json(json!({ "ok": true, "vpn": status, "last_server_id": target.id }))
+            let vpn_params = state.app.vpn.lock().await.pending_vpn_params.clone();
+            Json(json!({
+                "ok": true,
+                "vpn": status,
+                "vpn_params": vpn_params,
+                "last_server_id": target.id
+            }))
         }
         Err(e) => {
             let current = state.app.vpn.lock().await.status.clone();
@@ -894,7 +900,13 @@ async fn api_vpn_quick_connect(State(state): State<ServerState>, body: Bytes) ->
                 data.settings.last_server_id = Some(target.id.clone());
                 save_data(&state.app.data_path, &data).await;
             }
-            Json(json!({ "ok": true, "vpn": status, "last_server_id": target.id }))
+            let vpn_params = state.app.vpn.lock().await.pending_vpn_params.clone();
+            Json(json!({
+                "ok": true,
+                "vpn": status,
+                "vpn_params": vpn_params,
+                "last_server_id": target.id
+            }))
         }
         Err(e) => {
             let current = state.app.vpn.lock().await.status.clone();

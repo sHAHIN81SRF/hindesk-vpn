@@ -8,8 +8,11 @@ import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.net.VpnService
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.os.ParcelFileDescriptor
 import android.util.Log
+import android.widget.Toast
 import androidx.core.app.NotificationCompat
 import hev.htproxy.TProxyService
 import org.json.JSONArray
@@ -34,6 +37,13 @@ class ShindeskVpnService : VpnService() {
     private var vpnInterface: ParcelFileDescriptor? = null
     private val scheduler = Executors.newSingleThreadScheduledExecutor()
     private var statsTask: ScheduledFuture<*>? = null
+    private val mainHandler = Handler(Looper.getMainLooper())
+
+    private fun showToast(msg: String) {
+        mainHandler.post {
+            Toast.makeText(applicationContext, msg, Toast.LENGTH_LONG).show()
+        }
+    }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
@@ -70,14 +80,22 @@ class ShindeskVpnService : VpnService() {
         val serverName = json.optString("server_name", "SHINDESK VPN")
 
         val notification = buildNotification(serverName)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            startForeground(
-                NOTIFICATION_ID,
-                notification,
-                ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
-            )
-        } else {
-            startForeground(NOTIFICATION_ID, notification)
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                startForeground(
+                    NOTIFICATION_ID,
+                    notification,
+                    ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
+                )
+            } else {
+                startForeground(NOTIFICATION_ID, notification)
+            }
+        } catch (e: Throwable) {
+            Log.w(TAG, "Fallback startForeground", e)
+            try {
+                startForeground(NOTIFICATION_ID, notification)
+            } catch (_: Throwable) {
+            }
         }
 
         val builder = Builder()
@@ -96,6 +114,10 @@ class ShindeskVpnService : VpnService() {
             builder.addDnsServer(dnsIp)
         } catch (_: Exception) {
             builder.addDnsServer("1.1.1.1")
+        }
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            builder.setMetered(false)
         }
 
         // Per-App Split Tunneling (always exclude our own package to prevent routing loops)
@@ -131,11 +153,13 @@ class ShindeskVpnService : VpnService() {
             builder.establish()
         } catch (e: Exception) {
             Log.e(TAG, "Failed to establish VPN interface", e)
+            showToast("VPN establish error: ${e.message}")
             null
         }
 
         if (pfd == null) {
             Log.e(TAG, "VpnService.Builder.establish() returned null")
+            showToast("سیستم اجازه ساخت تونل VPN را نداد")
             NativeCore.nativeOnVpnRevoked()
             stopForeground(STOP_FOREGROUND_REMOVE)
             stopSelf()
@@ -148,9 +172,13 @@ class ShindeskVpnService : VpnService() {
         val yaml = buildString {
             appendLine("tunnel:")
             appendLine("  mtu: $mtu")
+            appendLine("  ipv4: 198.18.0.1")
+            if (enableIpv6) {
+                appendLine("  ipv6: 'fc00::1'")
+            }
             appendLine("socks5:")
             appendLine("  port: $socksPort")
-            appendLine("  address: '127.0.0.1'")
+            appendLine("  address: 127.0.0.1")
             appendLine("  udp: 'udp'")
             appendLine("misc:")
             appendLine("  task-stack-size: 81920")
@@ -164,6 +192,7 @@ class ShindeskVpnService : VpnService() {
             TProxyService.TProxyStartService(cfgFile.absolutePath, pfd.fd)
         } catch (e: Throwable) {
             Log.e(TAG, "TProxyStartService failed", e)
+            showToast("خطا در راه‌اندازی تونل: ${e.message}")
             stopTunnel(notifyRust = true)
             stopForeground(STOP_FOREGROUND_REMOVE)
             stopSelf()
@@ -174,7 +203,6 @@ class ShindeskVpnService : VpnService() {
             try {
                 val stats = TProxyService.TProxyGetStats()
                 if (stats != null && stats.size >= 4) {
-                    // stats = [tx_packets, tx_bytes, rx_packets, rx_bytes]
                     val txBytes = stats[1]
                     val rxBytes = stats[3]
                     NativeCore.nativeUpdateTraffic(rxBytes, txBytes)

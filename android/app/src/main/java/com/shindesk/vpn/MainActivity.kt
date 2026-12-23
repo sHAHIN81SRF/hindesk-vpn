@@ -23,6 +23,7 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
@@ -45,6 +46,7 @@ class MainActivity : AppCompatActivity(), NativeCore.Callback {
         if (result.resultCode == Activity.RESULT_OK && params != null) {
             launchVpnService(params)
         } else {
+            Toast.makeText(this, "مجوز VPN تایید نشد", Toast.LENGTH_SHORT).show()
             NativeCore.nativeOnVpnRevoked()
         }
     }
@@ -155,29 +157,37 @@ class MainActivity : AppCompatActivity(), NativeCore.Callback {
 
     override fun onRequestStartVpn(paramsJson: String) {
         runOnUiThread {
-            val prepareIntent = VpnService.prepare(this)
-            if (prepareIntent != null) {
-                pendingVpnParamsJson = paramsJson
-                vpnPermissionLauncher.launch(prepareIntent)
-            } else {
-                launchVpnService(paramsJson)
+            try {
+                val prepareIntent = VpnService.prepare(this)
+                if (prepareIntent != null) {
+                    pendingVpnParamsJson = paramsJson
+                    vpnPermissionLauncher.launch(prepareIntent)
+                } else {
+                    launchVpnService(paramsJson)
+                }
+            } catch (e: Exception) {
+                Toast.makeText(this, "VPN start error: ${e.message}", Toast.LENGTH_LONG).show()
+                NativeCore.nativeOnVpnRevoked()
             }
         }
     }
 
     override fun onRequestStopVpn() {
         runOnUiThread {
-            val intent = Intent(this, ShindeskVpnService::class.java).apply {
-                action = ShindeskVpnService.ACTION_STOP
-                putExtra("notify_rust", false)
+            try {
+                val intent = Intent(this, ShindeskVpnService::class.java).apply {
+                    action = ShindeskVpnService.ACTION_STOP
+                    putExtra("notify_rust", false)
+                }
+                startService(intent)
+            } catch (_: Exception) {
             }
-            startService(intent)
         }
     }
 
     override fun onThemeChanged(dark: Boolean) {
         runOnUiThread {
-            val bg = if (dark) Color.parseColor("#131924") else Color.parseColor("#FFFFFF")
+            val bg = if (dark) Color.parseColor("#0F172A") else Color.parseColor("#FFFFFF")
             window.statusBarColor = bg
             window.navigationBarColor = bg
             val controller = WindowInsetsControllerCompat(window, window.decorView)
@@ -187,11 +197,16 @@ class MainActivity : AppCompatActivity(), NativeCore.Callback {
     }
 
     private fun launchVpnService(paramsJson: String) {
-        val intent = Intent(this, ShindeskVpnService::class.java).apply {
-            action = ShindeskVpnService.ACTION_START
-            putExtra(ShindeskVpnService.EXTRA_PARAMS_JSON, paramsJson)
+        try {
+            val intent = Intent(this, ShindeskVpnService::class.java).apply {
+                action = ShindeskVpnService.ACTION_START
+                putExtra(ShindeskVpnService.EXTRA_PARAMS_JSON, paramsJson)
+            }
+            ContextCompat.startForegroundService(this, intent)
+        } catch (e: Exception) {
+            Toast.makeText(this, "خطا در اجرای سرویس VPN: ${e.message}", Toast.LENGTH_LONG).show()
+            NativeCore.nativeOnVpnRevoked()
         }
-        ContextCompat.startForegroundService(this, intent)
     }
 
     override fun onDestroy() {
@@ -201,19 +216,29 @@ class MainActivity : AppCompatActivity(), NativeCore.Callback {
         super.onDestroy()
     }
 
-    private class AndroidJsBridge(private val ctx: Context) {
+    private class AndroidJsBridge(private val activity: MainActivity) {
+        @JavascriptInterface
+        fun startVpn(paramsJson: String) {
+            activity.onRequestStartVpn(paramsJson)
+        }
+
+        @JavascriptInterface
+        fun stopVpn() {
+            activity.onRequestStopVpn()
+        }
+
         @JavascriptInterface
         fun copyToClipboard(text: String) {
-            val cm = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+            val cm = activity.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
             cm.setPrimaryClip(ClipData.newPlainText("SHINDESK VPN", text))
         }
 
         @JavascriptInterface
         fun readClipboard(): String {
-            val cm = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+            val cm = activity.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
             val clip = cm.primaryClip ?: return ""
             if (clip.itemCount <= 0) return ""
-            return clip.getItemAt(0).coerceToText(ctx)?.toString() ?: ""
+            return clip.getItemAt(0).coerceToText(activity)?.toString() ?: ""
         }
 
         @JavascriptInterface
@@ -225,17 +250,17 @@ class MainActivity : AppCompatActivity(), NativeCore.Callback {
                         put(MediaStore.Downloads.MIME_TYPE, "application/json")
                         put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
                     }
-                    val uri = ctx.contentResolver.insert(
+                    val uri = activity.contentResolver.insert(
                         MediaStore.Downloads.EXTERNAL_CONTENT_URI,
                         values
                     ) ?: return false
-                    ctx.contentResolver.openOutputStream(uri)?.use { out ->
+                    activity.contentResolver.openOutputStream(uri)?.use { out ->
                         out.write(content.toByteArray(Charsets.UTF_8))
                     }
                     true
                 } else {
-                    val dir = ctx.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS)
-                        ?: ctx.filesDir
+                    val dir = activity.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS)
+                        ?: activity.filesDir
                     File(dir, filename).writeText(content, Charsets.UTF_8)
                     true
                 }

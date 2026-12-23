@@ -632,9 +632,8 @@ pub async fn connect_vpn_inner(
         };
     }
 
-    if is_vpn_tun {
-        state.hooks.start_android_vpn(&vpn_params);
-    }
+    // Android VpnService is started directly from the WebView UI thread via AndroidBridge.startVpn()
+    // so VpnService.prepare() consent dialog and error feedback always work reliably.
 
     tokio::spawn(warmup_core_proxy(socks_port));
     state.push_log(format!("Connected to {} ({proto}).", server.name));
