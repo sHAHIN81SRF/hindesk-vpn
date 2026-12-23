@@ -1,0 +1,44 @@
+[package]
+name = "proxydesk"
+version = "2.0.0"
+edition = "2021"
+
+[[bin]]
+name = "ProxyDesk"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+axum = "0.7"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", features = ["socks", "json", "rustls-tls"], default-features = false }
+base64 = "0.22"
+getrandom = "0.2"
+url = "2"
+tao = "0.30"
+wry = "0.47"
+qrcode = { version = "0.14", default-features = false, features = ["svg"] }
+
+[target.'cfg(windows)'.dependencies]
+tray-icon = "0.21"
+image = { version = "0.25", default-features = false, features = ["ico", "png"] }
+windows-sys = { version = "0.60", features = [
+    "Win32_Foundation",
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_NetworkManagement_Ndis",
+    "Win32_Networking_WinInet",
+    "Win32_Networking_WinSock",
+    "Win32_Security",
+    "Win32_System_Console",
+    "Win32_System_JobObjects",
+    "Win32_System_Threading",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

@@ -1,0 +1,158 @@
+name: Build SHINDESK VPN Android (Rust)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'android/**'
+      - '.github/workflows/android-build.yml'
+  pull_request:
+    paths:
+      - 'android/**'
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android NDK
+        id: ndk
+        shell: bash
+        run: |
+          NDK_VER="27.2.12479018"
+          NDK_DIR="${ANDROID_SDK_ROOT:-$ANDROID_HOME}/ndk/${NDK_VER}"
+          if [ ! -d "$NDK_DIR" ]; then
+            yes | "${ANDROID_SDK_ROOT:-$ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" "ndk;${NDK_VER}" > /dev/null
+          fi
+          echo "ANDROID_NDK_HOME=${NDK_DIR}" >> "$GITHUB_ENV"
+          echo "NDK_HOME=${NDK_DIR}" >> "$GITHUB_ENV"
+          echo "Using NDK: ${NDK_DIR}"
+
+      - name: Setup Rust & Android targets
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi
+
+      - name: Cache Cargo & Rust build
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: android/rust-core
+
+      - name: Install cargo-ndk
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-ndk
+
+      - name: Build Rust Core (libshindesk_android.so)
+        working-directory: android/rust-core
+        run: |
+          cargo ndk \
+            -t arm64-v8a \
+            -t armeabi-v7a \
+            -o ../app/src/main/jniLibs \
+            build --release
+
+      - name: Build hev-socks5-tunnel (libhev-socks5-tunnel.so)
+        shell: bash
+        run: |
+          git clone --depth=1 --recursive https://github.com/heiher/hev-socks5-tunnel.git /tmp/hev-socks5-tunnel
+          cd /tmp/hev-socks5-tunnel
+          "${ANDROID_NDK_HOME}/ndk-build" \
+            NDK_PROJECT_PATH=. \
+            APP_BUILD_SCRIPT=Android.mk \
+            APP_ABI="arm64-v8a armeabi-v7a" \
+            APP_PLATFORM=android-24 \
+            APP_CFLAGS="-O3 -DPKGNAME=hev/htproxy -DCLSNAME=TProxyService"
+          mkdir -p "${GITHUB_WORKSPACE}/android/app/src/main/jniLibs/arm64-v8a"
+          mkdir -p "${GITHUB_WORKSPACE}/android/app/src/main/jniLibs/armeabi-v7a"
+          cp libs/arm64-v8a/libhev-socks5-tunnel.so "${GITHUB_WORKSPACE}/android/app/src/main/jniLibs/arm64-v8a/"
+          cp libs/armeabi-v7a/libhev-socks5-tunnel.so "${GITHUB_WORKSPACE}/android/app/src/main/jniLibs/armeabi-v7a/"
+
+      - name: Download Xray-core & sing-box Android binaries + GeoIP/GeoSite
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          JNILIBS="${GITHUB_WORKSPACE}/android/app/src/main/jniLibs"
+          GEODIR="${GITHUB_WORKSPACE}/android/app/src/main/assets/geo"
+          mkdir -p "$JNILIBS/arm64-v8a" "$JNILIBS/armeabi-v7a" "$GEODIR" /tmp/dl
+
+          # 1. Xray-core (arm64-v8a & armeabi-v7a)
+          curl -fsSL "https://github.com/XTLS/Xray-core/releases/latest/download/Xray-android-arm64-v8a.zip" -o /tmp/dl/xray-arm64.zip
+          unzip -o -j /tmp/dl/xray-arm64.zip xray -d /tmp/dl/xray64
+          mv /tmp/dl/xray64/xray "$JNILIBS/arm64-v8a/libxray.so"
+          chmod +x "$JNILIBS/arm64-v8a/libxray.so"
+
+          curl -fsSL "https://github.com/XTLS/Xray-core/releases/latest/download/Xray-android-arm32-v7a.zip" -o /tmp/dl/xray-arm32.zip
+          unzip -o -j /tmp/dl/xray-arm32.zip xray -d /tmp/dl/xray32
+          mv /tmp/dl/xray32/xray "$JNILIBS/armeabi-v7a/libxray.so"
+          chmod +x "$JNILIBS/armeabi-v7a/libxray.so"
+
+          # 2. sing-box (android-arm64 & android-armv7)
+          SB_JSON=$(curl -fsSL -H "Authorization: Bearer ${GH_TOKEN}" "https://api.github.com/repos/SagerNet/sing-box/releases/latest")
+          SB_ARM64_URL=$(echo "$SB_JSON" | jq -r '.assets[] | select(.name | test("android-arm64\\.tar\\.gz$")) | .browser_download_url' | head -n1)
+          SB_ARMV7_URL=$(echo "$SB_JSON" | jq -r '.assets[] | select(.name | test("android-armv7\\.tar\\.gz$")) | .browser_download_url' | head -n1)
+
+          if [ -n "$SB_ARM64_URL" ] && [ "$SB_ARM64_URL" != "null" ]; then
+            curl -fsSL "$SB_ARM64_URL" -o /tmp/dl/sb64.tar.gz
+            mkdir -p /tmp/dl/sb64
+            tar -xzf /tmp/dl/sb64.tar.gz -C /tmp/dl/sb64 --strip-components=1
+            mv /tmp/dl/sb64/sing-box "$JNILIBS/arm64-v8a/libsingbox.so"
+            chmod +x "$JNILIBS/arm64-v8a/libsingbox.so"
+          fi
+
+          if [ -n "$SB_ARMV7_URL" ] && [ "$SB_ARMV7_URL" != "null" ]; then
+            curl -fsSL "$SB_ARMV7_URL" -o /tmp/dl/sb32.tar.gz
+            mkdir -p /tmp/dl/sb32
+            tar -xzf /tmp/dl/sb32.tar.gz -C /tmp/dl/sb32 --strip-components=1
+            mv /tmp/dl/sb32/sing-box "$JNILIBS/armeabi-v7a/libsingbox.so"
+            chmod +x "$JNILIBS/armeabi-v7a/libsingbox.so"
+          fi
+
+          # 3. Iran-optimized GeoIP & GeoSite
+          curl -fsSL "https://github.com/chocolate4u/Iran-v2ray-rules/releases/latest/download/geoip.dat" -o "$GEODIR/geoip.dat"
+          curl -fsSL "https://github.com/chocolate4u/Iran-v2ray-rules/releases/latest/download/geosite.dat" -o "$GEODIR/geosite.dat"
+
+          ls -lh "$JNILIBS/arm64-v8a" "$JNILIBS/armeabi-v7a" "$GEODIR"
+
+      - name: Decode Release Keystore (if configured)
+        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+        shell: bash
+        run: |
+          echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > /tmp/release.keystore
+          echo "ANDROID_KEYSTORE_PATH=/tmp/release.keystore" >> "$GITHUB_ENV"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
+      - name: Assemble Android APK
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          gradle assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release*.apk "${GITHUB_WORKSPACE}/SHINDESK-VPN-Android-v2.0.0.apk"
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SHINDESK-VPN-Android-APK
+          path: SHINDESK-VPN-Android-v2.0.0.apk
+          if-no-files-found: error

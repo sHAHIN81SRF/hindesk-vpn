@@ -1,0 +1,28 @@
+[package]
+name = "shindesk_android"
+version = "2.0.0"
+edition = "2021"
+
+[lib]
+name = "shindesk_android"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+axum = "0.7"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", features = ["socks", "json", "rustls-tls"], default-features = false }
+base64 = "0.22"
+getrandom = "0.2"
+url = "2"
+qrcode = { version = "0.14", default-features = false, features = ["svg"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.21"
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

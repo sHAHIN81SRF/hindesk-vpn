@@ -1,0 +1,3 @@
+-keep class com.shindesk.vpn.NativeCore { *; }
+-keep class com.shindesk.vpn.NativeCore$Callback { *; }
+-keep class hev.htproxy.TProxyService { *; }

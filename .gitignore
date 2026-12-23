@@ -1,0 +1,12 @@
+/target
+/dist
+*.log
+*.WebView2/
+
+# Android build outputs
+android/.gradle/
+android/app/build/
+android/rust-core/target/
+android/app/src/main/jniLibs/
+android/app/src/main/assets/geo/
+*.apk
